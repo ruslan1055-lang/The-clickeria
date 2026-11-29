@@ -16327,10 +16327,10 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
   <div class="mq-sun"></div>
   <div class="mq-waves"></div>
   <span class="mq-float" style="left:8%;animation-duration:14s">🪩</span>
-  <span class="mq-float" style="left:30%;animation-duration:19s;animation-delay:-6s">🎧</span>
-  <span class="mq-float" style="left:55%;animation-duration:16s;animation-delay:-3s">💿</span>
-  <span class="mq-float" style="left:78%;animation-duration:21s;animation-delay:-10s">🏮</span>
-  <span class="mq-float" style="left:90%;animation-duration:15s;animation-delay:-8s">📀</span>
+  <span class="mq-float" style="left:30%;animation-duration:19s;animation-delay:-6s">🌹</span>
+  <span class="mq-float" style="left:55%;animation-duration:16s;animation-delay:-3s">💐</span>
+  <span class="mq-float" style="left:78%;animation-duration:21s;animation-delay:-10s">⚔️</span>
+  <span class="mq-float" style="left:90%;animation-duration:15s;animation-delay:-8s">🌼</span>
   <div class="mq-inner">
     <div class="mq-head">
       <div class="mq-title">🪩 Disco Quest</div>
@@ -16413,7 +16413,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
             <li>🟩 Изумрудная руда ×8 (и она появится в горах нового мира)</li>
           </ul>
           <div class="mqm-note">Всё это появится в игре <b>Mine-man</b> прямо в 🎒 рюкзаке. Из изумрудов можно скрафтить изумрудный блок.</div>
-          <button class="mqm-buy" id="mqmBuy" onclick="buyMod('emerald')">Купить за 250 🧪</button>
+          <button class="mqm-buy" id="mqmBuy" onclick="buyMod('emerald')">Купить за 250 ⛏️</button>
         </div>
         <div class="mqm-card">
           <div style="position:relative;border-radius:16px;padding:16px 10px 14px;text-align:center;background:linear-gradient(160deg,#ff9a3c,#d9480f 55%,#7a1f2b);box-shadow:0 4px 14px rgba(0,0,0,.25)">
@@ -16428,7 +16428,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
             <li>😋 Еда восстанавливает голод в режиме выживания</li>
           </ul>
           <div class="mqm-note">Это не добавится в инвентарь приложения: вся еда появится в игре <b>Mine-man</b> прямо в 🎒 рюкзаке (режим выживания). Все 35 видов добавятся по-настоящему.</div>
-          <button class="mqm-buy" id="mqmBuyFood" onclick="buyMod('food')">Купить за 300 🎧</button>
+          <button class="mqm-buy" id="mqmBuyFood" onclick="buyMod('food')">Купить за 300 🌹</button>
         </div>
       </div>
     </div>
@@ -16458,11 +16458,11 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
 /* ===== DISCO QUEST: 5 валют ===== */
 (function(){
   var CUR=[
-    {id:'lava',   e:'🧪', n:'Лава-лампы',      c:'#ff4d9d'},
-    {id:'lantern',e:'🏮', n:'Фонари',          c:'#ffb000'},
-    {id:'disc',   e:'💿', n:'Диски',           c:'#4dd2ff'},
-    {id:'phones', e:'🎧', n:'Наушники',        c:'#9b6bff'},
-    {id:'neon',   e:'📀', n:'Неоновые диски',  c:'#2dff9a'}
+    {id:'lava',   e:'⛏️', n:'Кирки',      c:'#ff4d9d'},
+    {id:'lantern',e:'⚔️', n:'Мечи',          c:'#ffb000'},
+    {id:'disc',   e:'💐', n:'Букеты',           c:'#4dd2ff'},
+    {id:'phones', e:'🌹', n:'Розы',        c:'#9b6bff'},
+    {id:'neon',   e:'🌼', n:'Одуванчики',  c:'#2dff9a'}
   ];
   window.DQ_CUR=CUR;
   var byId={};CUR.forEach(function(c){byId[c.id]=c;});
@@ -16635,7 +16635,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
     ch.classList.add('shake');
     setTimeout(()=>{
       ch.classList.remove('shake'); ch.classList.add('open');
-      const em=['🪩','🧪','🏮','💿','🎧','📀','💎'];
+      const em=['🪩','⛏️','⚔️','💐','🌹','🌼','💎'];
       for(let i=0;i<26;i++){
         const p=document.createElement('span'); p.className='mq-part'; p.textContent=em[i%em.length];
         const a=Math.random()*Math.PI*2, d=110+Math.random()*170;
@@ -16651,7 +16651,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
       state.totalGems=parseFloat((state.totalGems+amount).toFixed(4));
       DQ_CUR.forEach(function(c){dqAdd(c.id,5,true);});
       try{saveState();updateUI();dqRefresh();}catch(e){}
-      const r=$('mqReward'); r.textContent='+'+amount+' 💎 · +5 🧪🏮💿🎧📀'; r.classList.remove('show'); void r.offsetWidth; r.classList.add('show');
+      const r=$('mqReward'); r.textContent='+'+amount+' 💎 · +5 ⛏️⚔️💐🌹🌼'; r.classList.remove('show'); void r.offsetWidth; r.classList.add('show');
       setTimeout(()=>{ch.classList.remove('open');busy=false;render();},3200);
     },750);
   };
@@ -16746,7 +16746,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
 <script>
 /* ===== ШКАЛА НАГРАД (60 этажей за валюты Disco Quest) ===== */
 (function(){
-  // [цена (валюта по кругу 🧪🏮💿🎧📀), тип, значение]  x=⚡  g=💎  c=сундук  s=спин  e=эмодзи  m=запас батареи  r=новая карта
+  // [цена (валюта по кругу ⛏️⚔️💐🌹🌼), тип, значение]  x=⚡  g=💎  c=сундук  s=спин  e=эмодзи  m=запас батареи  r=новая карта
   const F=[
   [15,'x',250],[15,'g',150],[15,'c','common'],[15,'s',1],[15,'g',300],
   [25,'g',350],[25,'x',500],[25,'c','common'],[25,'g',700],[25,'x',550],
@@ -16934,7 +16934,7 @@ window.hwSeasonReset=function(){
     <div class="rh-box" id="rhStart">
       <div class="rh-big">🎹🎧</div><h3>Ритм-битва</h3>
       <p>Нажимай на дорожки, когда ноты доходят до линии. 40 секунд.</p>
-      <p>🎧 +1 за каждые 10 попаданий<br>📀 +1 за комбо 30, +2 за комбо 60</p>
+      <p>🌹 +1 за каждые 10 попаданий<br>🌼 +1 за комбо 30, +2 за комбо 60</p>
       <p>Тап по дорожке · на ПК: D F J K</p>
       <button onclick="rhStart()">▶ Играть</button>
     </div>
@@ -16987,10 +16987,10 @@ window.hwSeasonReset=function(){
 /* ===== ЕЖЕДНЕВНЫЕ ЗАДАНИЯ ===== */
 (function(){
   var POOL=[
-    {k:'earn_lantern',goal:12,t:'Собери 12 🏮 в Crossy Road',r:['neon',2]},
-    {k:'earn_phones',goal:12,t:'Собери 12 🎧 в Tappy Bird',r:['neon',2]},
-    {k:'earn_disc',goal:6,t:'Забей 6 свишей в Tappy Dunk (💿)',r:['phones',6]},
-    {k:'earn_lava',goal:8,t:'Собери 8 🧪',r:['lantern',6]},
+    {k:'earn_lantern',goal:12,t:'Собери 12 ⚔️ в Crossy Road',r:['neon',2]},
+    {k:'earn_phones',goal:12,t:'Собери 12 🌹 в Tappy Bird',r:['neon',2]},
+    {k:'earn_disc',goal:6,t:'Забей 6 свишей в Tappy Dunk (💐)',r:['phones',6]},
+    {k:'earn_lava',goal:8,t:'Собери 8 ⛏️',r:['lantern',6]},
     {k:'exch',goal:1,t:'Сделай 1 обмен в Диджей-обмене',r:['disc',4]},
     {k:'floor',goal:1,t:'Открой 1 этаж в Наградах',r:['neon',1]},
     {k:'rhythm',goal:1,t:'Сыграй в Ритм-битву',r:['lava',6]}
@@ -17076,7 +17076,7 @@ window.hwSeasonReset=function(){
     try{saveState();updateUI();}catch(e){}
     $('rhBest').textContent=state.rhBest||0;
     $('rhOverS').textContent=score;$('rhOverC').textContent=maxc;
-    $('rhOverR').textContent=(ph||ne)?((ph?'+'+ph+' 🎧':'')+(ne?(ph?' · ':'')+'+'+ne+' 📀':'')):'пока ничего — попробуй ещё!';
+    $('rhOverR').textContent=(ph||ne)?((ph?'+'+ph+' 🌹':'')+(ne?(ph?' · ':'')+'+'+ne+' 🌼':'')):'пока ничего — попробуй ещё!';
     $('rhOver').style.display='block';
     try{dqRefresh();}catch(e){}
   }
@@ -17094,7 +17094,7 @@ window.hwSeasonReset=function(){
         var y=hy-(n.t-now)/FALL*hy;if(y<-40||y>H+40)continue;
         cx.globalAlpha=n.miss?.3:1;cx.fillStyle=COL[n.l];cx.shadowColor=COL[n.l];cx.shadowBlur=12;
         cx.beginPath();cx.arc(n.l*lw+lw/2,y,lw*.26,0,7);cx.fill();cx.shadowBlur=0;
-        cx.font=(lw*.28)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('💿',n.l*lw+lw/2,y+1);cx.globalAlpha=1;}
+        cx.font=(lw*.28)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('💐',n.l*lw+lw/2,y+1);cx.globalAlpha=1;}
       cx.font='900 18px Nunito,sans-serif';cx.textAlign='center';cx.fillStyle='#fff';cx.fillText('Комбо: '+combo,W/2,70);
       cx.fillStyle='rgba(255,255,255,.2)';cx.fillRect(20,H-14,W-40,6);cx.fillStyle='#00f0ff';cx.fillRect(20,H-14,(W-40)*Math.min(1,now/DUR),6);
       if(judge.a>0){cx.globalAlpha=judge.a;cx.fillStyle=judge.c;cx.font='900 28px Nunito,sans-serif';cx.fillText(judge.t,W/2,H*.5);cx.globalAlpha=1;judge.a-=.04;}
@@ -17444,7 +17444,7 @@ window.hwSeasonReset=function(){
       +'<div class="rc-dots">'+dots+'</div>'
       +'<button class="rc-go" id="rcGo" onclick="dqRlSpin()"><span class="ic">'+window.dqBatIcon(r.col,40,53)+'</span><span><span class="t">КРУТИ</span><small id="rcGoSub"></small></span></button>'
       +'</div>'
-      +'<div class="dq-box" style="margin-top:16px"><h3 style="font-size:15px">Шансы каждой награды</h3><div class="sub">'+(r.seg?'Минимальная награда — 25, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀 — всё идёт на блок ⛏️':'Размер награды как на колесе фортуны, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀 — всё идёт на блок ⛏️')+'</div><div class="sw-odds" style="margin:0"><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+odds+'</div></div></div>';
+      +'<div class="dq-box" style="margin-top:16px"><h3 style="font-size:15px">Шансы каждой награды</h3><div class="sub">'+(r.seg?'Минимальная награда — 25, валюта выпадает случайно: ⛏️ ⚔️ 💐 🌹 🌼 — всё идёт на блок ⛏️':'Размер награды как на колесе фортуны, валюта выпадает случайно: ⛏️ ⚔️ 💐 🌹 🌼 — всё идёт на блок ⛏️')+'</div><div class="sw-odds" style="margin:0"><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+odds+'</div></div></div>';
     built=true;refresh();
   }
   function applyPending(){
@@ -17521,16 +17521,16 @@ window.hwSeasonReset=function(){
 <div id="crOverlay">
   <div class="cr-top">
     <div class="cr-pill">🦆 <span id="crScore">0</span></div>
-    <div class="cr-pill">🏮 +<span id="crGot">0</span></div>
+    <div class="cr-pill">⚔️ +<span id="crGot">0</span></div>
     <div class="cr-pill" style="font-size:12px">🏆 <span id="crBest">0</span></div>
     <button class="cr-x" onclick="closeCrossy()">✕</button>
   </div>
   <div id="crWrap">
     <canvas id="crCanvas"></canvas>
     <div class="cr-box" id="crStart">
-      <div class="cr-big">🦆🏮</div>
+      <div class="cr-big">🦆⚔️</div>
       <h3>Crossy Road</h3>
-      <p>Переходи дороги и поля, собирай фонари: каждый даёт +1 🏮</p>
+      <p>Переходи дороги и поля, собирай мечи: каждый даёт +1 ⚔️</p>
       <p>Тап — вперёд · свайп — в сторону/назад<br>(на ПК: стрелки или WASD)</p>
       <button onclick="crStart()">▶ Играть</button>
     </div>
@@ -17538,7 +17538,7 @@ window.hwSeasonReset=function(){
       <div class="cr-big" id="crOverIcon">💥</div>
       <h3 id="crOverTitle">Утку сбили!</h3>
       <p>Счёт: <b id="crOverScore">0</b> · Рекорд: <b id="crOverBest">0</b></p>
-      <p>Собрано фонарей: <b>+<span id="crOverMel">0</span> 🏮</b></p>
+      <p>Собрано мечей: <b>+<span id="crOverMel">0</span> ⚔️</b></p>
       <button onclick="crStart()">🔁 Ещё раз</button>
       <button class="sec" onclick="closeCrossy()">Выйти</button>
     </div>
@@ -17679,7 +17679,7 @@ window.hwSeasonReset=function(){
       const row=getRow(r), y=sy_(r), cy=y+T/2;
       if(row.type==='grass'){
         for(const c in row.trees){ctx.font=`${T*.95}px ${EF}`;ctx.fillText(row.trees[c],(+c+.5)*T,cy);}
-        for(const c in row.mel){const b=Math.sin(tNow*4+ +c)*T*.05;ctx.font=`${T*.7}px ${EF}`;ctx.fillText('🏮',(+c+.5)*T,cy+b);}
+        for(const c in row.mel){const b=Math.sin(tNow*4+ +c)*T*.05;ctx.font=`${T*.7}px ${EF}`;ctx.fillText('⚔️',(+c+.5)*T,cy+b);}
       }else{
         ctx.font=`${T*.85}px ${EF}`;
         for(const c of row.cars){
@@ -17729,16 +17729,16 @@ window.hwSeasonReset=function(){
 </style>
 <div id="tbOverlay">
   <div class="tb-top">
-    <div class="tb-pill">🎧 +<span id="tbGot">0</span></div>
+    <div class="tb-pill">🌹 +<span id="tbGot">0</span></div>
     <div class="tb-pill" style="font-size:12px">🏆 <span id="tbBest">0</span></div>
     <button class="tb-x" onclick="closeTappy()">✕</button>
   </div>
   <div id="tbWrap">
     <canvas id="tbCanvas"></canvas>
     <div class="tb-box" id="tbStart">
-      <div class="tb-big">🐤🎧</div>
+      <div class="tb-big">🐤🌹</div>
       <h3>Tappy Bird</h3>
-      <p>Тапай, чтобы взлетать, и пролетай между труб. Собирай наушники: каждые дают +1 🎧</p>
+      <p>Тапай, чтобы взлетать, и пролетай между труб. Собирай розы: каждая даёт +1 🌹</p>
       <p>Тап по экрану · пробел · стрелка вверх</p>
       <button onclick="tbStart()">▶ Играть</button>
     </div>
@@ -17747,7 +17747,7 @@ window.hwSeasonReset=function(){
       <h3 id="tbOverTitle">Упал!</h3>
       <div class="tb-new" id="tbNew">🎉 Новый рекорд!</div>
       <p>Счёт: <b id="tbOverScore">0</b> · Рекорд: <b id="tbOverBest">0</b></p>
-      <p>Собрано наушников: <b>+<span id="tbOverMel">0</span> 🎧</b></p>
+      <p>Собрано роз: <b>+<span id="tbOverMel">0</span> 🌹</b></p>
       <button onclick="tbStart()">🔁 Ещё раз</button>
       <button class="sec" onclick="closeTappy()">Выйти</button>
     </div>
@@ -17912,7 +17912,7 @@ window.hwSeasonReset=function(){
     for(const p of pipes){
       pipeShape(p.x,-200,PW,p.y-p.gap/2+200,'bottom');
       pipeShape(p.x,p.y+p.gap/2,PW,GY-(p.y+p.gap/2),'top');
-      if(p.mel&&!p.taken){ ctx.font=`30px ${EF}`; ctx.fillText('🎧',p.x+PW/2,p.y+Math.sin(tNow*4+p.x*.05)*4); }
+      if(p.mel&&!p.taken){ ctx.font=`30px ${EF}`; ctx.fillText('🌹',p.x+PW/2,p.y+Math.sin(tNow*4+p.x*.05)*4); }
     }
     // земля
     ctx.fillStyle='#f4d58a'; ctx.fillRect(0,GY,LW,GH);
@@ -17923,7 +17923,7 @@ window.hwSeasonReset=function(){
     // птица
     drawBird();
     // +1
-    for(const o of pops){ ctx.globalAlpha=1-o.t/0.9; ctx.font=`900 22px Nunito,${EF}`; ctx.lineWidth=4; ctx.strokeStyle='#0b4a6f'; ctx.fillStyle='#fff'; const t='+1 🎧'; ctx.strokeText(t,o.x,o.y-o.t*50); ctx.fillText(t,o.x,o.y-o.t*50); ctx.globalAlpha=1; }
+    for(const o of pops){ ctx.globalAlpha=1-o.t/0.9; ctx.font=`900 22px Nunito,${EF}`; ctx.lineWidth=4; ctx.strokeStyle='#0b4a6f'; ctx.fillStyle='#fff'; const t='+1 🌹'; ctx.strokeText(t,o.x,o.y-o.t*50); ctx.fillText(t,o.x,o.y-o.t*50); ctx.globalAlpha=1; }
     // счёт и подсказка
     if(mode==='play'||mode==='dead'){
       ctx.font='900 56px Nunito,sans-serif'; ctx.lineWidth=8; ctx.strokeStyle='#0b4a6f'; ctx.lineJoin='round'; ctx.fillStyle='#fff';
@@ -17991,7 +17991,7 @@ window.hwSeasonReset=function(){
       <div class="td-big">🏀🪩</div>
       <h3>Tappy Dunk</h3>
       <p>Тапай, чтобы подбрасывать мяч, и забивай его в кольцо сверху. Не касайся земли и не пропускай кольца!</p>
-      <p>Чистый «свиш» без касания кольца даёт +1 💿. Лава-лампы по пути дают +1 🧪</p>
+      <p>Чистый «свиш» без касания кольца даёт +1 💐. Кирки по пути дают +1 ⛏️</p>
       <p>Тап по экрану · пробел · стрелка вверх</p>
       <button onclick="tdStart()">▶ Играть</button>
     </div>
@@ -18000,7 +18000,7 @@ window.hwSeasonReset=function(){
       <h3 id="tdOverTitle">Мимо!</h3>
       <div class="td-new" id="tdNew">🎉 Новый рекорд!</div>
       <p>Данков: <b id="tdOverScore">0</b> · Рекорд: <b id="tdOverBest">0</b></p>
-      <p>Собрано наград: <b>+<span id="tdOverMel">0</span> 💿🧪</b></p>
+      <p>Собрано наград: <b>+<span id="tdOverMel">0</span> 💐⛏️</b></p>
       <button onclick="tdStart()">🔁 Ещё раз</button>
       <button class="sec" onclick="closeDunk()">Выйти</button>
     </div>
@@ -18131,7 +18131,7 @@ window.hwSeasonReset=function(){
         h.mx-=sp*dt;
         if(h.mel&&!h.taken&&Math.hypot(bx-h.mx,by-h.my)<28){
           h.taken=true; got++; dqAdd('lava',1);
-          $('tdGot').textContent=got; pops.push({x:h.mx,y:h.my,t:0,txt:'+1 🧪'});
+          $('tdGot').textContent=got; pops.push({x:h.mx,y:h.my,t:0,txt:'+1 ⛏️'});
           try{saveState();}catch(e){}
         }
         // обод и щит
@@ -18145,7 +18145,7 @@ window.hwSeasonReset=function(){
           if(h.above && by>h.y+6 && bx>h.x+2 && bx<h.x+RW-2){
             h.scored=true; score++;
             const swish=!h.rim;
-            pops.push({x:h.x+RW/2,y:h.y+10,t:0,txt:swish?'СВИШ! +1 💿':'ДАНК!'});
+            pops.push({x:h.x+RW/2,y:h.y+10,t:0,txt:swish?'СВИШ! +1 💐':'ДАНК!'});
             if(swish){ got++; dqAdd('disc',1); $('tdGot').textContent=got; try{saveState();}catch(e){} }
           }
           // пролетел мимо кольца — промах
@@ -18213,7 +18213,7 @@ window.hwSeasonReset=function(){
     // хупы
     for(const h of hoops){
       drawHoop(h);
-      if(h.mel&&!h.taken){ ctx.font=`28px ${EF}`; ctx.fillText('🧪',h.mx,h.my+Math.sin(tNow*4+h.mx*.05)*4); }
+      if(h.mel&&!h.taken){ ctx.font=`28px ${EF}`; ctx.fillText('⛏️',h.mx,h.my+Math.sin(tNow*4+h.mx*.05)*4); }
     }
     // площадка
     const fl=ctx.createLinearGradient(0,GY,0,LH); fl.addColorStop(0,'#d9904a'); fl.addColorStop(1,'#a85f25');
@@ -21021,7 +21021,7 @@ window.closeDrive=function(){
   </div>
   <div class="fq-pane">
    <div class="fq-note">Что делает каждая кнопка нижнего меню.</div>
-   <div class="fq-row"><div class="fq-ico">💸</div><div class="fq-rt"><b>Вывод</b><span>Вывод заработанных 💎 — заявка на выплату.</span></div></div><div class="fq-row"><div class="fq-ico">⚡</div><div class="fq-rt"><b>Бонусы</b><span>Усилители: прокачивай бонус за клик и зарабатывай быстрее.</span></div></div><div class="fq-row"><div class="fq-ico">👤</div><div class="fq-rt"><b>Аккаунт</b><span>Профиль и статистика, вход и выход, облачное сохранение прогресса, оформление.</span></div></div><div class="fq-row"><div class="fq-ico">📋</div><div class="fq-rt"><b>Задания</b><span>Выполняй задания и получай за них награды.</span></div></div><div class="fq-row"><div class="fq-ico">🛒</div><div class="fq-rt"><b>Магазин</b><span>Покупки за игровую валюту: улучшения и особые предметы.</span></div></div><div class="fq-row"><div class="fq-ico">⚙️</div><div class="fq-rt"><b>Настройки</b><span>Настройки игры: звук, оформление и прочее.</span></div></div><div class="fq-row"><div class="fq-ico">🗺️</div><div class="fq-rt"><b>Квесты</b><span>Коллекция карточек, бесплатные карточки по таймеру и кэшбэк.</span></div></div><div class="fq-row"><div class="fq-ico">📤</div><div class="fq-rt"><b>Перевод</b><span>Отправить валюту другому игроку.</span></div></div><div class="fq-row"><div class="fq-ico">🎁</div><div class="fq-rt"><b>Подгоны</b><span>Подарки и особые бонусы.</span></div></div><div class="fq-row"><div class="fq-ico">🍂</div><div class="fq-rt"><b>Акции</b><span>Сезонные осенние акции и выгодные предложения.</span></div></div><div class="fq-row"><div class="fq-ico">🎮</div><div class="fq-rt"><b>Игры</b><span>Мини-игры, в которые можно сыграть прямо в приложении.</span></div></div><div class="fq-row"><div class="fq-ico">🪩</div><div class="fq-rt"><b>Disco Quest</b><span>Диско-башня наград: 🧪 🏮 💿 🎧 📀. Планы KOSMOS и Witchy дают больше наград на этажах.</span></div></div>
+   <div class="fq-row"><div class="fq-ico">💸</div><div class="fq-rt"><b>Вывод</b><span>Вывод заработанных 💎 — заявка на выплату.</span></div></div><div class="fq-row"><div class="fq-ico">⚡</div><div class="fq-rt"><b>Бонусы</b><span>Усилители: прокачивай бонус за клик и зарабатывай быстрее.</span></div></div><div class="fq-row"><div class="fq-ico">👤</div><div class="fq-rt"><b>Аккаунт</b><span>Профиль и статистика, вход и выход, облачное сохранение прогресса, оформление.</span></div></div><div class="fq-row"><div class="fq-ico">📋</div><div class="fq-rt"><b>Задания</b><span>Выполняй задания и получай за них награды.</span></div></div><div class="fq-row"><div class="fq-ico">🛒</div><div class="fq-rt"><b>Магазин</b><span>Покупки за игровую валюту: улучшения и особые предметы.</span></div></div><div class="fq-row"><div class="fq-ico">⚙️</div><div class="fq-rt"><b>Настройки</b><span>Настройки игры: звук, оформление и прочее.</span></div></div><div class="fq-row"><div class="fq-ico">🗺️</div><div class="fq-rt"><b>Квесты</b><span>Коллекция карточек, бесплатные карточки по таймеру и кэшбэк.</span></div></div><div class="fq-row"><div class="fq-ico">📤</div><div class="fq-rt"><b>Перевод</b><span>Отправить валюту другому игроку.</span></div></div><div class="fq-row"><div class="fq-ico">🎁</div><div class="fq-rt"><b>Подгоны</b><span>Подарки и особые бонусы.</span></div></div><div class="fq-row"><div class="fq-ico">🍂</div><div class="fq-rt"><b>Акции</b><span>Сезонные осенние акции и выгодные предложения.</span></div></div><div class="fq-row"><div class="fq-ico">🎮</div><div class="fq-rt"><b>Игры</b><span>Мини-игры, в которые можно сыграть прямо в приложении.</span></div></div><div class="fq-row"><div class="fq-ico">🪩</div><div class="fq-rt"><b>Disco Quest</b><span>Диско-башня наград: ⛏️ ⚔️ 💐 🌹 🌼. Планы KOSMOS и Witchy дают больше наград на этажах.</span></div></div>
   </div>
  </div>
 </div></div>
