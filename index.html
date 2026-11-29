@@ -16341,7 +16341,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
     <div class="dq-bar" id="dqBatBar" style="margin:0 0 12px"></div>
     <div class="mq-tabs">
       <button class="mq-tab active" data-mq="melons" onclick="switchMelonTab('melons')">🪩 Диско</button>
-      <button class="mq-tab" data-mq="pet" onclick="switchMelonTab('pet')">🐰 Банни</button>
+      <button class="mq-tab" data-mq="pet" onclick="switchMelonTab('pet')">🎰 Рулетки</button>
       <button class="mq-tab" data-mq="block" onclick="switchMelonTab('block')">⛏️ Блок</button>
       <button class="mq-tab" data-mq="wheel" onclick="switchMelonTab('wheel')">🎡 Колесо фортуны</button>
       <button class="mq-tab" data-mq="tower" onclick="switchMelonTab('tower')">🏆 Награды</button>
@@ -16432,7 +16432,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
         </div>
       </div>
     </div>
-    <div class="mq-panel" data-mqp="pet"><div class="dq-box" id="dqPetPanel"></div><div id="dqRlPanel"></div></div>
+    <div class="mq-panel" data-mqp="pet"><div id="dqRlPanel"></div></div>
     <div class="mq-panel" data-mqp="block"><div class="dq-box" id="dqBlockPanel"></div></div>
     <div class="mq-panel" data-mqp="exch"><div class="dq-box" id="dqExPanel"></div></div>
     <div class="mq-panel" data-mqp="quests"><div class="dq-box" id="dqQPanel"></div></div>
@@ -16689,7 +16689,7 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
     o+='<span style="flex-basis:100%">1 батарейка — 60% (по 11% на цвет, редкая Lava — 5%)</span>';
     o+='<span style="flex-basis:100%">2 разные батарейки — 40% (каждая из 10 пар по 4%):</span>';
     PR.forEach(p=>{o+='<span>'+ic(p[0])+ic(p[1])+' = <b>4%</b></span>';});
-    o+='<span style="flex-basis:100%">Батарейки тратятся на 6 маленьких рулеток в рулетках внизу вкладки 🐰 Банни — 1 спин = 1 батарейка</span>';
+    o+='<span style="flex-basis:100%">Батарейки тратятся на 6 маленьких рулеток на вкладке 🎰 Рулетки — 1 спин = 1 батарейка. Все ингредиенты из них идут на улучшение блока ⛏️</span>';
     $('swOdds').innerHTML=o;
   }
   function pick(){
@@ -17444,7 +17444,7 @@ window.hwSeasonReset=function(){
       +'<div class="rc-dots">'+dots+'</div>'
       +'<button class="rc-go" id="rcGo" onclick="dqRlSpin()"><span class="ic">'+window.dqBatIcon(r.col,40,53)+'</span><span><span class="t">КРУТИ</span><small id="rcGoSub"></small></span></button>'
       +'</div>'
-      +'<div class="dq-box" style="margin-top:16px"><h3 style="font-size:15px">Шансы каждой награды</h3><div class="sub">'+(r.seg?'Минимальная награда — 25, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀':'Размер награды как на колесе фортуны, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀')+'</div><div class="sw-odds" style="margin:0"><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+odds+'</div></div></div>';
+      +'<div class="dq-box" style="margin-top:16px"><h3 style="font-size:15px">Шансы каждой награды</h3><div class="sub">'+(r.seg?'Минимальная награда — 25, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀 — всё идёт на блок ⛏️':'Размер награды как на колесе фортуны, валюта выпадает случайно: 🧪 🏮 💿 🎧 📀 — всё идёт на блок ⛏️')+'</div><div class="sw-odds" style="margin:0"><div class="g" style="display:flex;flex-wrap:wrap;gap:6px">'+odds+'</div></div></div>';
     built=true;refresh();
   }
   function applyPending(){
@@ -17488,7 +17488,7 @@ window.hwSeasonReset=function(){
       state.dqRlLast[r.id]=wins;
       busy=false;
       try{saveState();updateUI();dqRefresh();}catch(e){}
-      toast('🎰 '+r.n+': '+wins.map(function(w){return '+'+w.v+' '+dqInfo(w.cur).e;}).join('  '),'success');
+      toast('🎰 '+r.n+': '+wins.map(function(w){return '+'+w.v+' '+dqInfo(w.cur).e;}).join('  ')+'  → на блок ⛏️','success');
       refresh();
     },T0+(r.k-1)*STEP+600);
   };
