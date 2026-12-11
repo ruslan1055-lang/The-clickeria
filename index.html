@@ -11699,22 +11699,28 @@ function openRainbowChest() {
 
 const SET_CHEST_PRICE = {amph:150, neon:500, water:1500, lava:3500, galaxy:5000, obsny:10000};
 const SET_CHEST_LABEL = {amph:'Амфотерные', neon:'Неоновые', water:'Водяные', lava:'Лавовые', galaxy:'Галактические', obsny:'Обсидианово новогодние'};
+const SET_CHEST_DROP = {amph:[1,2,3], neon:[1,2,3,4], water:[2,3,4], lava:[3,4,5], galaxy:[3,4,5], obsny:[4,5,6]};
+const RANK_TO_SET = {1:'amph', 2:'neon', 3:'water', 4:'lava', 5:'galaxy', 6:'obsny'};
+function pickSetDrop(chestKey) {
+  const ranks = SET_CHEST_DROP[chestKey] || [1];
+  const rank = ranks[Math.floor(Math.random() * ranks.length)];
+  const pool = ALL_CARDS.filter(c => c.rarity === RANK_TO_SET[rank]);
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  const isNew = !state.collectedCards.includes(c.id);
+  if (isNew) state.collectedCards.push(c.id);
+  return { card: c, isNew };
+}
 function buySetChest(k) {
   const price = SET_CHEST_PRICE[k];
   if ((state.gems || 0) < price) { toast('Нужно ' + price + ' 💎', 'error'); return; }
-  const pool = ALL_CARDS.filter(c => c.rarity === k);
-  if (!pool.length) return;
   state.gems = parseFloat((state.gems - price).toFixed(4));
-  let p = pool.filter(c => !state.collectedCards.includes(c.id));
-  if (!p.length) p = pool;
-  const c = p[Math.floor(Math.random() * p.length)];
-  const isNew = !state.collectedCards.includes(c.id);
-  if (isNew) state.collectedCards.push(c.id);
+  const res = pickSetDrop(k);
   saveState();
   try { updateUI(); } catch (e) {}
   renderCardsUI();
-  showChestReveal(SET_CHEST_IMG[k], SET_CHEST_LABEL[k] + ' сундук', [{card:c, isNew}]);
+  showChestReveal(SET_CHEST_IMG[k], SET_CHEST_LABEL[k] + ' сундук', [res]);
 }
+
 function renderSetShop() {
   return '<div class="quest-section-title" style="margin-top:0">Сундуки наборов</div>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">' +
@@ -14854,7 +14860,7 @@ function buyAutumnLeaf() {
   function openChests(ch,n){
     const out=[];
     if(ch.k==='rainbow'){for(let i=0;i<6;i++){const c=ALL_CARDS[Math.floor(Math.random()*ALL_CARDS.length)];const isNew=!state.collectedCards.includes(c.id);if(isNew)state.collectedCards.push(c.id);out.push({card:c,isNew});}}
-    else{out.push(rarePick(ch.k));}
+    else{out.push(pickSetDrop(ch.k));}
     return out.filter(Boolean);}
   function buildOdds(){
     $('ccOdds').innerHTML=CH.map(ch=>'<div class="r"><span class="t">'+tile(ch)+'</span><b>'+ch.c+'%</b></div>').join('');}
