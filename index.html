@@ -21466,7 +21466,7 @@ function dcBuildThemeCss(t,sel){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRules);else initRules();
 
   /* ---------- 2. Подтверждение почты ---------- */
-  var GATED={withdrawal:1,transfer:1,league:1};
+  var GATED={league:1};
   var ctx=null, pending=null;
   function uid(){return state&&state.account&&state.account.uid;}
   function localOk(){try{return !!localStorage.getItem('dc_ev_'+uid())}catch(e){return false}}
