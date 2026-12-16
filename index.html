@@ -11593,6 +11593,61 @@ function rollCardRarity(chestType) {
   return 'common';
 }
 
+/* ===== Дубликаты → ✨ (ранг карты: 1–6) и анимация ===== */
+function starGainFor(card){
+  const rk = (CARD_RARITIES[card.rarity] || {}).rank || 0;
+  return Math.min(6, Math.max(1, rk));
+}
+function grantDupStars(card, isNew){
+  if (isNew) return 0;
+  const g = starGainFor(card);
+  state.stars = (state.stars || 0) + g;
+  return g;
+}
+function refreshStarBal(){
+  const v = Math.floor(state.stars || 0).toLocaleString('ru-RU');
+  const q = document.getElementById('questStarBal');
+  if (q) q.innerHTML = '✨ <b>' + v + '</b>';
+  const a = document.getElementById('alStars');
+  if (a) a.textContent = v;
+}
+function _visibleEl(id){
+  const e = document.getElementById(id);
+  if (!e) return null;
+  const r = e.getBoundingClientRect();
+  return (r.width > 0 && r.height > 0) ? e : null;
+}
+function starFly(src, n, onDone){
+  const s = (src && src.getBoundingClientRect) ? src.getBoundingClientRect()
+            : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  const sx = s.left + s.width / 2, sy = s.top + s.height / 2;
+  const target = _visibleEl('alStars') || _visibleEl('questStarBal');
+  let tx = innerWidth - 40, ty = 40;
+  if (target) { const t = target.getBoundingClientRect(); tx = t.left + t.width / 2; ty = t.top + t.height / 2; }
+  const count = Math.min(Math.max(1, n || 1), 12);
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.textContent = '✨';
+    el.style.cssText = 'position:fixed;z-index:100000;pointer-events:none;font-size:18px;line-height:1;'
+      + 'left:' + (sx - 9) + 'px;top:' + (sy - 9) + 'px;opacity:1;'
+      + 'transition:transform .8s cubic-bezier(.3,.7,.3,1),opacity .8s ease-in;transition-delay:' + (i * 100) + 'ms;';
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.style.transform = 'translate(' + (tx - sx) + 'px,' + (ty - sy) + 'px) scale(.6)';
+      el.style.opacity = '0';
+    }));
+    setTimeout(() => el.remove(), 1400 + i * 100);
+  }
+  setTimeout(() => { refreshStarBal(); if (onDone) onDone(); }, 900 + count * 100);
+}
+function rewardDupFx(cnt, result){
+  if (!result || !result.stars) return;
+  const cr = cnt.querySelector('.card-revealed');
+  const line = '<div style="font-size:14px;font-weight:900;color:#ffe566;margin-top:4px;margin-bottom:6px;text-shadow:0 0 10px rgba(255,200,0,.6);">+' + result.stars + ' ✨ за дубликат</div>';
+  if (cr) cr.insertAdjacentHTML('afterend', line); else cnt.insertAdjacentHTML('beforeend', line);
+  setTimeout(() => starFly(cr || cnt, result.stars), 350);
+}
+
 function awardCard(chestType) {
   const rarity = rollCardRarity(chestType);
   let pool = ALL_CARDS.filter(c => c.rarity === rarity);
@@ -11602,7 +11657,8 @@ function awardCard(chestType) {
   const pick = pool[Math.floor(Math.random() * pool.length)];
   const isNew = !state.collectedCards.includes(pick.id);
   if (isNew) state.collectedCards.push(pick.id);
-  return { card: pick, isNew };
+  const stars = grantDupStars(pick, isNew);
+  return { card: pick, isNew, stars };
 }
 
 function renderCardsUI() {
@@ -11680,7 +11736,7 @@ function openRainbowChest() {
     const c = ALL_CARDS[Math.floor(Math.random() * ALL_CARDS.length)];
     const isNew = !state.collectedCards.includes(c.id);
     if (isNew) state.collectedCards.push(c.id);
-    got.push({ card: c, isNew });
+    got.push({ card: c, isNew, stars: grantDupStars(c, isNew) });
   }
   saveState();
   try { updateUI(); } catch (e) {}
@@ -11716,7 +11772,8 @@ function pickSetDrop(chestKey) {
   const c = pool[Math.floor(Math.random() * pool.length)];
   const isNew = !state.collectedCards.includes(c.id);
   if (isNew) state.collectedCards.push(c.id);
-  return { card: c, isNew };
+  const stars = grantDupStars(c, isNew);
+  return { card: c, isNew, stars };
 }
 function buySetChest(k) {
   const price = SET_CHEST_PRICE[k];
@@ -11726,6 +11783,7 @@ function buySetChest(k) {
   saveState();
   try { updateUI(); } catch (e) {}
   renderCardsUI();
+  refreshStarBal();
   showChestReveal(SET_CHEST_IMG[k], SET_CHEST_LABEL[k] + ' сундук', [res]);
 }
 
@@ -11847,7 +11905,7 @@ function showChestReveal(src, title, results) {
     '<div class="cr-title">' + title + '</div>' +
     '<div class="cr-cards">' + results.map(r => {
       const c = r.card, rar = CARD_RARITIES[c.rarity] || {color:'#fff', label:'', rank:0};
-      return '<div class="cr-card' + (c.rarity === 'legend' ? ' legend-glow' : '') + '" data-col="' + rar.color + '">' +
+      return '<div class="cr-card' + (c.rarity === 'legend' ? ' legend-glow' : '') + '" data-col="' + rar.color + '" data-stars="' + (r.stars || 0) + '">' +
         '<div class="cr-inner">' +
           '<div class="cr-face cr-back">?</div>' +
           '<div class="cr-face cr-front" style="border:2.5px solid ' + rar.color + ';box-shadow:0 0 22px ' + rar.color + '66;">' +
@@ -11856,11 +11914,17 @@ function showChestReveal(src, title, results) {
             '<div class="cr-name">' + c.name + '</div>' +
             '<div class="cr-rar" style="color:' + rar.color + '">' + rar.label + '</div>' +
             (rar.rank ? '<div class="cr-stars">' + '⭐'.repeat(rar.rank) + '</div>' : '') +
+            (r.stars ? '<div style="margin-top:4px;font-size:12px;font-weight:900;color:#ffe566;">+' + r.stars + ' ✨</div>' : '') +
           '</div></div></div>';
     }).join('') + '</div>' +
-    '<button class="cr-btn" onclick="document.getElementById(\'chestReveal\').remove()">Забрать</button>';
+    '<button class="cr-btn" onclick="crClaim()">Забрать</button>';
   document.body.appendChild(ov);
   requestAnimationFrame(() => ov.classList.add('active'));
+  window.crClaim = function(){
+    const o = document.getElementById('chestReveal'); if (!o) return;
+    o.querySelectorAll('.cr-card[data-stars]').forEach(e => { const n = +e.dataset.stars; if (n > 0) starFly(e, n); });
+    o.remove();
+  };
   const chest = ov.querySelector('.cr-chest'), t = ov.querySelector('.cr-title');
   chest.classList.add('shake');
   setTimeout(() => { chest.classList.remove('shake'); chest.classList.add('burst'); }, 1300);
@@ -11870,7 +11934,7 @@ function showChestReveal(src, title, results) {
   setTimeout(() => ov.querySelector('.cr-btn').classList.add('show'), 1900 + cards.length * 380 + 300);
 }
 
-function openQuestModal(){clearInterval(_questFreeTimer);updatePrizeBanner();renderCardsUI();document.getElementById('questOverlay').classList.add('active');}
+function openQuestModal(){clearInterval(_questFreeTimer);updatePrizeBanner();renderCardsUI();refreshStarBal();document.getElementById('questOverlay').classList.add('active');}
 function closeQuestModal(){clearInterval(_questFreeTimer);document.getElementById('questOverlay').classList.remove('active');}
 function renderFreeTimer(){
   const btn=document.getElementById('questFreeBtn'),txt=document.getElementById('questFreeTxt');
@@ -11962,6 +12026,7 @@ function claimFreeChest(){
         </div>
         <div class="quest-reward-sub">${isNew?'🎴 Новая карта!':'📦 Дубликат'}<br>Возвращайтесь через 24 часа</div>
       </div><button class="quest-reward-close-btn" onclick="closeOpenOverlay()">Забрать</button>`;
+      rewardDupFx(cnt, result);
     } else {
       cnt.innerHTML=`<div class="quest-reward-anim"><div class="quest-reward-icon">💎</div><div class="quest-reward-text">+${QUEST_FREE_BONUS} 💎</div><div class="quest-reward-sub">Обычный сундук открыт!<br>Возвращайтесь через 24 часа</div></div><button class="quest-reward-close-btn" onclick="closeOpenOverlay()">Забрать</button>`;
     }
@@ -12005,6 +12070,7 @@ function buyChest(type){
         </div>
         <div class="quest-reward-sub" style="color:rgba(255,255,255,0.5);">${isNew?'🎴 Новая карта!':'📦 Дубликат — карта уже есть'}</div>
       </div><button class="quest-reward-close-btn" onclick="closeOpenOverlay()">Забрать</button>`;
+      rewardDupFx(cnt, result);
     } else {
       cnt.innerHTML=`<div class="quest-reward-anim"><div class="quest-reward-icon">📦</div><div class="quest-reward-text">${CHEST_NAMES[type]}</div><div class="quest-reward-sub" style="color:rgba(255,200,100,0.65);">Награды появятся скоро!</div></div><button class="quest-reward-close-btn" onclick="closeOpenOverlay()">Закрыть</button>`;
     }
@@ -12573,6 +12639,7 @@ function claimCashbackChest() {
   <div class="quest-inner">
     <button class="quest-close-btn" onclick="closeQuestModal()">✕</button>
     <div style="font-size:19px;font-weight:900;margin-bottom:14px;padding-right:40px;background:linear-gradient(135deg,#ff0080,#ff8c00,#ffe566,#00e676,#00c8ff,#c77dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🗺️ Квесты</div>
+    <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px;"><div id="questStarBal" style="font-size:14px;font-weight:900;color:#ffe566;padding:5px 12px;border-radius:20px;background:rgba(255,190,0,.12);border:1px solid rgba(255,208,80,.4);">✨ <b>0</b></div></div>
     <div id="questPrizeBanner" class="qp-banner">
       <div class="qp-shine"></div>
       <div class="qp-row">
@@ -14043,6 +14110,7 @@ function pickJokerCard(cardId, el) {
     state.collectedCards = state.collectedCards || [];
     state.collectedCards.push(card.id);
   }
+  const dupStars = isNew ? 0 : grantDupStars(card, false);
   saveState();
 
   // Reveal the card visually
@@ -14057,7 +14125,8 @@ function pickJokerCard(cardId, el) {
   el.style.boxShadow = `0 0 20px ${rar.color}55`;
 
   setTimeout(() => {
-    toast((isNew ? '🎴 Новая карта: ' : '📦 Дубликат: ') + card.name, 'success');
+    toast((isNew ? '🎴 Новая карта: ' : '📦 Дубликат: ') + card.name + (dupStars ? ' · +' + dupStars + ' ✨' : ''), 'success');
+    if (dupStars) starFly(el, dupStars);
     tgSend(
       '🃏 <b>ДЖОКЕР · КАРТА ВЫБРАНА</b>\n' +
       '👤 Игрок: <b>' + ((state.account && state.account.login) || 'Гость') + '</b>\n' +
@@ -14881,7 +14950,7 @@ function buyAutumnLeaf() {
     return {card:c,isNew};}
   function openChests(ch,n){
     const out=[];
-    if(ch.k==='rainbow'){for(let i=0;i<6;i++){const c=ALL_CARDS[Math.floor(Math.random()*ALL_CARDS.length)];const isNew=!state.collectedCards.includes(c.id);if(isNew)state.collectedCards.push(c.id);out.push({card:c,isNew});}}
+    if(ch.k==='rainbow'){for(let i=0;i<6;i++){const c=ALL_CARDS[Math.floor(Math.random()*ALL_CARDS.length)];const isNew=!state.collectedCards.includes(c.id);if(isNew)state.collectedCards.push(c.id);out.push({card:c,isNew,stars:grantDupStars(c,isNew)});}}
     else{out.push(pickSetDrop(ch.k));}
     return out.filter(Boolean);}
   function buildOdds(){
@@ -15244,19 +15313,7 @@ function buyAutumnLeaf() {
       +'<button class="al-cbtn" id="alChestBuy" onclick="albumOpenStarChest()"'+(can?'':' disabled')+'>Открыть за '+CHEST_COST+' ✨</button>'
       +'<div id="alChestRes"></div></div></div>';
   }
-  function flyStars(src,n,done){
-    const tEl=$('alStars');if(!tEl){bal();if(done)done();return;}
-    const s=src.getBoundingClientRect(),t=tEl.getBoundingClientRect();
-    const sx=s.left+s.width/2,sy=s.top+s.height/2,tx=t.left+t.width/2,ty=t.top+t.height/2;
-    for(let i=0;i<n;i++){
-      const el=document.createElement('div');el.className='al-spark';el.textContent='✨';
-      el.style.left=(sx-10)+'px';el.style.top=(sy-10)+'px';el.style.transitionDelay=(i*120)+'ms';
-      document.body.appendChild(el);
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform='translate('+(tx-sx)+'px,'+(ty-sy)+'px) scale(.6)';el.style.opacity='0';}));
-      setTimeout(()=>el.remove(),1300+i*120);
-    }
-    setTimeout(()=>{bal();if(done)done();},750+n*120);
-  }
+  function flyStars(src,n,done){ starFly(src,n,function(){ bal(); if(done) done(); }); }
   window.albumOpenStarChest=function(){
     if((state.stars||0)<CHEST_COST){toast('Нужно '+CHEST_COST+' ✨','error');return;}
     state.stars-=CHEST_COST;
@@ -15266,7 +15323,7 @@ function buyAutumnLeaf() {
     const isNew=!state.collectedCards.includes(card.id);
     let gain=0;
     if(isNew)state.collectedCards.push(card.id);
-    else{gain=STAR_BY_RARITY[card.rarity]||1;state.stars+=gain;}
+    else{gain=grantDupStars(card,false);}
     try{saveState();updateUI();}catch(e){}
     const box=$('alChest'),btn=$('alChestBuy'),res=$('alChestRes');
     if(btn)btn.disabled=true;
@@ -17028,9 +17085,9 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
     else if(t==='m'){state.energyBonus=(state.energyBonus||0)+v;state.energy=Math.min(getEnergyMax(),(state.energy||0)+v);toast('🔋 Запас батареи +'+v,'success');try{updateEnergyBar();}catch(e){}}
     else if(t==='e'){state.summerEmojis=state.summerEmojis||[];if(!state.summerEmojis.includes(v))state.summerEmojis.push(v);state.emojiStatus=v;toast('Новый эмодзи-статус '+v+' (уже установлен)','success');}
     else if(t==='c'){const res=awardCard(v);saveState();try{updateUI();}catch(e){}
-      openChestAnim(v,cnt=>{cnt.innerHTML=cardHtml(res,'🎁 Награда шкалы');});return;}
-    else if(t==='r'){const res=newCard(v);saveState();try{updateUI();}catch(e){}
-      openChestAnim('common',cnt=>{cnt.innerHTML=cardHtml(res,'🎴 Награда шкалы');});return;}
+      openChestAnim(v,cnt=>{cnt.innerHTML=cardHtml(res,'🎁 Награда шкалы');rewardDupFx(cnt,res);});return;}
+    else if(t==='r'){const res=newCard(v);if(res)res.stars=grantDupStars(res.card,res.isNew);saveState();try{updateUI();}catch(e){}
+      openChestAnim('common',cnt=>{cnt.innerHTML=cardHtml(res,'🎴 Награда шкалы');rewardDupFx(cnt,res);});return;}
   }
   const RC={common:['#ff9a3c','#8a3a00','📦'],rare:['#7bd30f','#2f6b00','📦'],epic:['#8a8f9c','#3f4553','📦'],epic_chest:['#c77dff','#6a1fb0','📦'],legend:['#ffd700','#c47a00','📦']};
   function vis(f){const t=f[1],v=f[2];
