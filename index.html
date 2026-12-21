@@ -15353,6 +15353,7 @@ function buyAutumnLeaf() {
       res.insertAdjacentHTML('beforeend','<button class="cc-btn" onclick="albumBack()">Назад в магазин</button>');
     }else hint(p.kind,need-p.picked.length,need);
     try{saveState();updateUI();}catch(e){}
+    try{renderCardsUI();}catch(e){}
     bal();
   };
   function starChestHtml(){
@@ -15374,6 +15375,7 @@ function buyAutumnLeaf() {
     if(isNew)state.collectedCards.push(card.id);
     else{gain=grantDupStars(card,false);}
     try{saveState();updateUI();}catch(e){}
+    try{renderCardsUI();}catch(e){}
     const box=$('alChest'),btn=$('alChestBuy'),res=$('alChestRes');
     if(btn)btn.disabled=true;
     if($('alStars'))$('alStars').textContent=fmt(state.stars-gain);
