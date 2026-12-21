@@ -15313,7 +15313,9 @@ function buyAutumnLeaf() {
   window.openAlbumEvent=function(){
     document.querySelectorAll('.modal-overlay.active').forEach(m=>{if(typeof _animateClose==='function')_animateClose(m);});
     let p=state.albumPending;
-    if(p&&Array.isArray(p.slots)&&p.slots.some(x=>x.p!=null)){state.beer=(state.beer||0)+1000;state.albumPending=p=null;try{saveState();updateUI();}catch(e){}}
+    if(p&&(!Array.isArray(p.slots)||!p.slots.length||p.slots.some(x=>x.p!=null||!ALL_CARDS.some(c=>c.id===x.id)))){
+      state.beer=(state.beer||0)+({common:250,ruby:500,sapphire:1000}[p.kind]||0);state.albumPending=p=null;try{saveState();updateUI();}catch(e){}
+      toast('Старый джокер был пустым — 🍺 возвращены','success');}
     if(p&&!p.picked)p.picked=[];
     if(p&&TYPES[p.kind]&&Array.isArray(p.slots))renderBoard(p.kind,p.slots);else renderShop();
     const o=$('alOverlay');o.style.opacity=1;o.style.pointerEvents='all';};
