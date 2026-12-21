@@ -11790,14 +11790,10 @@ function buySetChest(k) {
 // Сундук звёзд открывается прямо в «Квестах» (без перехода в альбом)
 function openStarChestQuest(){
   const COST = window.ALBUM_CHEST_COST || 50;
-  const goldChance = window.ALBUM_GOLD_CHANCE || 0.1;
   if ((state.stars || 0) < COST) { toast('Нужно ' + COST + ' ✨', 'error'); return; }
   state.stars = (state.stars || 0) - COST;
-  const pool = ALL_CARDS.filter(c => c.rarity !== 'emerald');
-  const gold = pool.filter(c => c.rarity === 'gold'), plain = pool.filter(c => c.rarity !== 'gold');
-  const card = (gold.length && Math.random() < goldChance)
-    ? gold[Math.floor(Math.random() * gold.length)]
-    : plain[Math.floor(Math.random() * plain.length)];
+  const gold = ALL_CARDS.filter(c => c.rarity === 'gold');
+  const card = gold[Math.floor(Math.random() * gold.length)];
   const isNew = !state.collectedCards.includes(card.id);
   if (isNew) state.collectedCards.push(card.id);
   const stars = grantDupStars(card, isNew);
@@ -13332,7 +13328,16 @@ setTimeout(()=>{
       <span style="font-size:17px;font-weight:900;background:linear-gradient(135deg,#c77dff,#ff00cc,#7c00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🎮 Игры</span>
       <button onclick="closeGamesSelector()" style="background:rgba(150,0,255,0.15);border:1px solid rgba(150,0,255,0.3);border-radius:10px;color:rgba(200,120,255,0.8);font-size:16px;padding:4px 10px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:900;">✕</button>
     </div>
-    <div style="padding:20px 16px 32px;display:flex;flex-direction:column;gap:12px;">
+    <style>
+#gsList{padding:16px 16px 28px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);box-sizing:border-box;touch-action:pan-y;}
+#gsList > button{aspect-ratio:1/1;width:100% !important;min-width:0;padding:12px 8px !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;text-align:center !important;gap:8px !important;}
+#gsList > button > div[style*="width:52px"]{width:60px !important;height:60px !important;font-size:30px !important;}
+#gsList > button > div[style*="flex:1"]{flex:0 0 auto !important;width:100%;}
+#gsList > button > div[style*="flex:1"] > div:first-child{font-size:13px !important;margin-bottom:2px !important;}
+#gsList > button > div[style*="flex:1"] > div:last-child:not(:first-child){font-size:9.5px !important;line-height:1.25;}
+#gsList > button > div:last-child:not([style*="flex:1"]):not([style*="width:52px"]){display:none !important;}
+</style>
+    <div id="gsList">
       <!-- Classic Roulette -->
       <button onclick="closeGamesSelector();openRouletteModal();" style="
         width:100%;padding:16px 18px;border-radius:18px;
@@ -13403,8 +13408,16 @@ setTimeout(()=>{
       <button onclick="closeGamesSelector();openAlbumEvent();" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,176,0,0.22),rgba(155,93,229,0.2));border:1.5px solid rgba(255,208,80,0.65);box-shadow:0 4px 0 rgba(90,53,0,0.45),0 8px 24px rgba(255,176,0,0.2);color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
         <div style="position:absolute;top:8px;right:12px;font-size:7px;font-weight:900;background:linear-gradient(135deg,#ffd23f,#ff9a1a);color:#000;border-radius:6px;padding:2px 6px;">NEW</div>
         <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ffb000,#6a1fb0);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 0 18px rgba(255,176,0,0.5);">📒</div>
-        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ffe08a;margin-bottom:3px;">Закончи альбом</div><div style="font-size:11px;color:rgba(255,235,180,0.75);font-weight:700;">Карты джокера · 250 / 500 / 1 000 🍺 · Сундук ✨</div></div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ffe08a;margin-bottom:3px;">Закончи альбом</div><div style="font-size:11px;color:rgba(255,235,180,0.75);font-weight:700;">Карты джокера · 100 – 1 500 🍺 · Сундук ✨</div></div>
         <div style="font-size:20px;color:rgba(255,235,180,0.5);">›</div>
+      </button>
+
+      <!-- Акции -->
+      <button onclick="closeGamesSelector();openBatPromos();" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,138,26,0.25),rgba(255,61,10,0.2));border:1.5px solid rgba(255,138,26,0.7);box-shadow:0 4px 0 rgba(90,30,0,0.45),0 8px 24px rgba(255,100,20,0.2);color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:8px;right:12px;font-size:7px;font-weight:900;background:linear-gradient(135deg,#ffd23f,#ff3d0a);color:#000;border-radius:6px;padding:2px 6px;">SALE</div>
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ff8a1a,#b01a00);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 0 18px rgba(255,100,20,0.5);">🏷️</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ffc58a;margin-bottom:3px;">Акции</div><div style="font-size:11px;color:rgba(255,215,180,0.75);font-weight:700;">Наборы батареек Rusty и Lava за 💎</div></div>
+        <div style="font-size:20px;color:rgba(255,215,180,0.5);">›</div>
       </button>
 
       <!-- Дурак -->
@@ -15062,8 +15075,8 @@ function buyAutumnLeaf() {
 (function(){
   const COST=2000,TW=104,WCOST=5000;
   const R=[
-    {b:12,c:25},{b:15,c:20},{b:18,c:20},{p:5,c:10},{b:25,c:10},{p:10,c:5},
-    {b:35,c:3},{b:50,c:3},{p:12,c:2},{b:60,c:1},{b:100,p:15,c:1}];
+    {b:24,c:25},{b:30,c:20},{b:36,c:20},{p:10,c:10},{b:50,c:10},{p:20,c:5},
+    {b:70,c:3},{b:100,c:3},{p:24,c:2},{b:120,c:1},{b:200,p:30,c:1}];
   const COL=c=>c>=20?'#8a94a6':c>=10?'#4aa3ff':c>=5?'#b84dff':c>=3?'#ff9a3c':'#ffd23f';
   let spinning=false;
   const $=id=>document.getElementById(id);
@@ -15202,25 +15215,38 @@ function buyAutumnLeaf() {
   const CHEST_COST=50, GOLD_CHANCE=0.1; window.ALBUM_CHEST_COST=CHEST_COST; window.ALBUM_GOLD_CHANCE=GOLD_CHANCE;
   const STAR_BY_RARITY={amph:1,neon:2,water:3,lava:4,galaxy:5,obsny:6,gold:6};
   const fmt=n=>Math.floor(n||0).toLocaleString('ru-RU');
+  const R5=['amph','neon','water','lava','galaxy'], R6=['amph','neon','water','lava','galaxy','obsny'];
   const TYPES={
-    common:{name:'Обычная карта джокера',price:250,ac:'#d9d9e6',ac2:'linear-gradient(160deg,#8a8aa0,#4a4a60)',bg1:'#2a2a38',bg2:'#1c1c28',glow:'rgba(217,217,230,.3)',
-      desc:'9 секретных карт — от обычных до редких. Выбери одну, остальные останутся тайной до конца!',
-      spec:[['common',5],['rare',4]]},
-    ruby:{name:'Рубиновая карта джокера',price:500,ac:'#ff5a7a',ac2:'linear-gradient(160deg,#ff4d6d,#a00f2a)',bg1:'#3a0a16',bg2:'#240610',glow:'rgba(255,77,109,.35)',
-      desc:'9 карт с вопросами: 6 редких, 2 сверхредкие и 1 эпическая. Выбери одну.',
-      spec:[['rare',6],['superrare',2],['epic',1]]},
-    sapphire:{name:'Сапфировая карта джокера',price:1000,ac:'#5aaeff',ac2:'linear-gradient(160deg,#4aa3ff,#1a4fa0)',bg1:'#0b2250',bg2:'#06142f',glow:'rgba(74,163,255,.35)',
-      desc:'6 карт, под ними спрятаны 5, 10, 12 или 15 🧩. Выбери одну — пазлы пойдут на Емеральдовые карты.',
-      puzzles:[5,5,10,10,12,15]}
+    common:{name:'Обычный джокер',price:100,picks:1,count:9,ac:'#d9d9e6',ac2:'linear-gradient(160deg,#8a8aa0,#4a4a60)',bg1:'#2a2a38',bg2:'#1c1c28',glow:'rgba(217,217,230,.3)',
+      desc:'9 секретных карт от ⭐ до ⭐⭐⭐⭐⭐ — только те, которых у тебя нет. Выбери одну.',
+      spec:[[R5,9]]},
+    sapphire:{name:'Сапфировый джокер',price:250,picks:1,count:9,ac:'#5aaeff',ac2:'linear-gradient(160deg,#4aa3ff,#1a4fa0)',bg1:'#0b2250',bg2:'#06142f',glow:'rgba(74,163,255,.35)',
+      desc:'9 карт ⭐⭐⭐ и ⭐⭐⭐⭐⭐⭐, которых у тебя нет. Выбери одну.',
+      spec:[[['water'],5],[['obsny'],4]]},
+    ruby:{name:'Рубиновый джокер',price:500,picks:1,count:9,ac:'#ff5a7a',ac2:'linear-gradient(160deg,#ff4d6d,#a00f2a)',bg1:'#3a0a16',bg2:'#240610',glow:'rgba(255,77,109,.35)',
+      desc:'9 карт ⭐⭐⭐⭐⭐ и ⭐⭐⭐⭐⭐⭐, которых у тебя нет. Выбери одну.',
+      spec:[[['galaxy'],5],[['obsny'],4]]},
+    diamond:{name:'Алмазный джокер',price:750,picks:3,count:12,ac:'#7be8ff',ac2:'linear-gradient(160deg,#35c8ee,#0a6a96)',bg1:'#0a3446',bg2:'#06202c',glow:'rgba(100,225,255,.35)',
+      desc:'12 карт, которых у тебя нет. Выбери три из них и забери себе.',
+      spec:[[R6,12]]},
+    emerald:{name:'Изумрудный джокер',price:1000,picks:1,count:6,ac:'#2dff9a',ac2:'linear-gradient(160deg,#1fd37a,#0a6a3a)',bg1:'#0a3a24',bg2:'#06241a',glow:'rgba(45,255,154,.35)',
+      desc:'6 Емеральдовых карт, которых у тебя нет. Выбери одну.',
+      spec:[[['emerald'],6]]},
+    rainbow:{name:'Радужный джокер',price:1500,picks:5,count:15,ac:'#ffb347',ac2:'linear-gradient(160deg,#ff4d9a,#ff9a1a 45%,#2dd4ff)',bg1:'#2a1a40',bg2:'#160c28',glow:'rgba(255,170,90,.4)',
+      desc:'15 абсолютно любых карт, которых у тебя нет. Выбери пять из них.',
+      spec:[[null,15]]}
   };
-  const ORDER=['common','ruby','sapphire'];
+  const ORDER=['common','sapphire','ruby','diamond','emerald','rainbow'];
   let shown=null,uid=0;
 
   function jokerSvg(kind){
     const T={
       common:{c1:'#3b3b4c',c2:'#15151d',ac:'#d9d9e6',h1:'#e8e8f0',h2:'#8a8aa0',gem:null},
       ruby:{c1:'#5a0f20',c2:'#1d0308',ac:'#ff5a7a',h1:'#ff4d6d',h2:'#a00f2a',gem:['#ff9aae','#e8203f','#7a0a1e']},
-      sapphire:{c1:'#12306a',c2:'#050f26',ac:'#5aaeff',h1:'#4aa3ff',h2:'#1a4fa0',gem:['#b8e0ff','#3a8fe8','#12408a']}
+      sapphire:{c1:'#12306a',c2:'#050f26',ac:'#5aaeff',h1:'#4aa3ff',h2:'#1a4fa0',gem:['#b8e0ff','#3a8fe8','#12408a']},
+      diamond:{c1:'#0c3d52',c2:'#03141c',ac:'#7be8ff',h1:'#7be8ff',h2:'#0a6a96',gem:['#ffffff','#8fe9ff','#2a9ac0']},
+      emerald:{c1:'#0b4a2c',c2:'#031a0f',ac:'#2dff9a',h1:'#2dff9a',h2:'#0a6a3a',gem:['#b8ffd9','#20d97c','#0a6a3a']},
+      rainbow:{c1:'#3a1a5a',c2:'#12082a',ac:'#ffb347',h1:'#ff5ab0',h2:'#2dd4ff',gem:['#ffe08a','#ff5ab0','#4aa3ff']}
     }[kind];var s='j'+(++uid);
     var gem=T.gem?'<g transform="translate(60 151)"><polygon points="0,-13 11,-3 0,13 -11,-3" fill="url(#'+s+'g)" stroke="#fff" stroke-opacity=".7" stroke-width="1"/><polygon points="0,-13 11,-3 -11,-3" fill="#fff" fill-opacity=".35"/></g>'
       :'<text x="60" y="158" text-anchor="middle" font-size="22" fill="'+T.ac+'">★</text>';
@@ -15247,19 +15273,15 @@ function buyAutumnLeaf() {
   window._alJokerSvg=jokerSvg;
 
   function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-  function cardsFor(rarity,n,used){
-    const all=ALL_CARDS.filter(c=>c.rarity===rarity);
-    const fresh=shuffle(all.filter(c=>!state.collectedCards.includes(c.id)&&!used.has(c.id)));
-    const owned=shuffle(all.filter(c=>state.collectedCards.includes(c.id)&&!used.has(c.id)));
-    const out=fresh.concat(owned).slice(0,n);
-    while(out.length<n&&all.length)out.push(all[Math.floor(Math.random()*all.length)]);
-    out.forEach(c=>used.add(c.id));return out;}
   function makeSlots(kind){
-    const T=TYPES[kind];
-    if(T.puzzles)return shuffle(T.puzzles).map(p=>({p:p}));
-    const used=new Set(),slots=[];
-    T.spec.forEach(([r,n])=>cardsFor(r,n,used).forEach(c=>slots.push({id:c.id})));
+    const T=TYPES[kind],used=new Set(),slots=[];
+    const fresh=(rars)=>shuffle(ALL_CARDS.filter(c=>(!rars||rars.includes(c.rarity))&&!state.collectedCards.includes(c.id)&&!used.has(c.id)));
+    T.spec.forEach(([rars,n])=>fresh(rars).slice(0,n).forEach(c=>{used.add(c.id);slots.push({id:c.id});}));
+    if(slots.length<T.count){
+      const all=T.spec.reduce((a,x)=>x[0]&&a?a.concat(x[0]):null,[]);
+      fresh(all&&all.length?Array.from(new Set(all)):null).slice(0,T.count-slots.length).forEach(c=>{used.add(c.id);slots.push({id:c.id});});}
     return shuffle(slots);}
+  function needPicks(kind,slots){return Math.min(TYPES[kind].picks,slots.length);}
 
   function prog(){return state.collectedCards.length+'/'+ALL_CARDS.length;}
   function bal(){$('alBeer').textContent=fmt(state.beer);$('alProg').textContent=prog();
@@ -15279,14 +15301,20 @@ function buyAutumnLeaf() {
     const c=ALL_CARDS.find(x=>x.id===s.id),r=CARD_RARITIES[c.rarity];
     return '<div class="al-f" style="--rc:'+r.color+'"><div class="i">'+c.icon+'</div><div class="n">'+c.name+'</div><div class="r">'+r.label+'</div></div>';}
   function renderBoard(kind,slots){
-    const T=TYPES[kind];shown={kind:kind,slots:slots};
-    $('alBody').innerHTML='<div class="al-hint">'+T.name+' — выбери одну карту 👇</div><div class="al-grid" style="--ac:'+T.ac+';--bg1:'+T.bg1+';--bg2:'+T.bg2+';--glow:'+T.glow+'">'+
-      slots.map((s,i)=>'<div class="al-c" id="alC'+i+'" onclick="albumPick('+i+')"><div class="al-ci"><div class="al-b">?</div>'+faceHtml(s,T)+'</div></div>').join('')+'</div><div class="al-res" id="alRes"></div>';
+    const T=TYPES[kind],p=state.albumPending||{},picked=p.picked||[],need=needPicks(kind,slots);shown={kind:kind,slots:slots};
+    $('alBody').innerHTML='<div class="al-hint" id="alHint"></div><div class="al-grid" style="--ac:'+T.ac+';--bg1:'+T.bg1+';--bg2:'+T.bg2+';--glow:'+T.glow+'">'+
+      slots.map((s,i)=>'<div class="al-c'+(picked.includes(i)?' flip':'')+'" id="alC'+i+'" onclick="albumPick('+i+')"><div class="al-ci"><div class="al-b">?</div>'+faceHtml(s,T)+'</div></div>').join('')+'</div><div class="al-res" id="alRes"></div>';
+    hint(kind,need-picked.length,need);
     bal();}
+  function hint(kind,left,need){
+    const h=$('alHint');if(!h)return;
+    h.textContent=TYPES[kind].name+(need>1?' — выбери ещё '+left+' из '+need+' 👇':' — выбери одну карту 👇');}
 
   window.openAlbumEvent=function(){
     document.querySelectorAll('.modal-overlay.active').forEach(m=>{if(typeof _animateClose==='function')_animateClose(m);});
-    const p=state.albumPending;
+    let p=state.albumPending;
+    if(p&&Array.isArray(p.slots)&&p.slots.some(x=>x.p!=null)){state.beer=(state.beer||0)+1000;state.albumPending=p=null;try{saveState();updateUI();}catch(e){}}
+    if(p&&!p.picked)p.picked=[];
     if(p&&TYPES[p.kind]&&Array.isArray(p.slots))renderBoard(p.kind,p.slots);else renderShop();
     const o=$('alOverlay');o.style.opacity=1;o.style.pointerEvents='all';};
   window.closeAlbumEvent=function(){const o=$('alOverlay');o.style.opacity=0;o.style.pointerEvents='none';};
@@ -15294,38 +15322,37 @@ function buyAutumnLeaf() {
   window.albumBuy=function(kind){
     const T=TYPES[kind];if(!T||state.albumPending)return;
     if((state.beer||0)<T.price){toast('Нужно '+fmt(T.price)+' 🍺','error');return;}
-    state.beer-=T.price;
     const slots=makeSlots(kind);
-    state.albumPending={kind:kind,slots:slots};
+    if(!slots.length){toast('У тебя уже есть все такие карты','error');return;}
+    state.beer-=T.price;
+    state.albumPending={kind:kind,slots:slots,picked:[]};
     try{saveState();updateUI();}catch(e){}
     renderBoard(kind,slots);};
 
   window.albumPick=function(i){
     const p=state.albumPending;if(!p||!shown)return;
-    const s=p.slots[i];if(!s)return;
-    let res='';
-    if(s.p!=null){
-      const a=window._ebAlloc.alloc(s.p);
-      res='<div>Ты нашёл <b style="color:#ffd23f">+'+s.p+' 🧩</b></div><div class="eb-alloc">'+window._ebAlloc.allocHtml(a)+'</div>';
-      const done=a.rows.filter(x=>x.done);
-      if(done.length)res+='<div class="cc-cards">'+done.map(x=>window._ccH.mini({card:x.card,isNew:true})).join('')+'</div>';
-    }else{
-      const c=ALL_CARDS.find(x=>x.id===s.id),isNew=!state.collectedCards.includes(c.id);
-      if(isNew)state.collectedCards.push(c.id);
-      res='<div>'+(isNew?'✨ Новая карта в альбоме!':'Такая карта у тебя уже есть')+'</div><div class="cc-cards">'+window._ccH.mini({card:c,isNew:isNew})+'</div>';
-    }
-    state.albumPending=null;
+    p.picked=p.picked||[];
+    const s=p.slots[i];if(!s||p.picked.includes(i))return;
+    const c=ALL_CARDS.find(x=>x.id===s.id),isNew=!state.collectedCards.includes(c.id);
+    if(isNew){state.collectedCards.push(c.id);
+      if(c.rarity==='emerald'){state.emeraldProgress=state.emeraldProgress||{};state.emeraldProgress[c.id]=c.need;}}
+    p.picked.push(i);
+    const need=needPicks(p.kind,p.slots),finished=p.picked.length>=need;
+    document.getElementById('alC'+i).classList.add('flip');
+    const res=$('alRes');
+    res.insertAdjacentHTML('beforeend','<div style="margin-top:8px">'+(isNew?'✨ Новая карта в альбоме!':'Такая карта у тебя уже есть')+'</div><div class="cc-cards">'+window._ccH.mini({card:c,isNew:isNew})+'</div>');
+    if(finished){
+      const kind=p.kind,slots=p.slots,picked=p.picked.slice();
+      state.albumPending=null;
+      document.querySelectorAll('#alBody .al-c').forEach(e=>e.onclick=null);
+      slots.forEach((_,k)=>{if(picked.includes(k))return;const e=document.getElementById('alC'+k);
+        setTimeout(()=>{e.classList.add('flip','dim');},350+k*60);});
+      hint(kind,0,need);$('alHint').textContent=TYPES[kind].name+' — готово!';
+      res.insertAdjacentHTML('beforeend','<button class="cc-btn" onclick="albumBack()">Назад в магазин</button>');
+    }else hint(p.kind,need-p.picked.length,need);
     try{saveState();updateUI();}catch(e){}
     bal();
-    slots_flip(i);
-    $('alRes').innerHTML=res+'<button class="cc-btn" onclick="albumBack()">Назад в магазин</button>';
   };
-  function slots_flip(i){
-    const n=shown.slots.length;
-    document.getElementById('alC'+i).classList.add('flip');
-    for(let k=0;k<n;k++){if(k===i)continue;const e=document.getElementById('alC'+k);
-      setTimeout(()=>{e.classList.add('flip','dim');},350+k*60);}
-    document.querySelectorAll('#alBody .al-c').forEach(e=>e.onclick=null);}
   function starChestHtml(){
     const can=(state.stars||0)>=CHEST_COST;
     return '<div class="al-chest" id="alChest"><img src="'+window.CHEST_STAR_URI+'" alt="Сундук">'
@@ -15338,9 +15365,8 @@ function buyAutumnLeaf() {
   window.albumOpenStarChest=function(){
     if((state.stars||0)<CHEST_COST){toast('Нужно '+CHEST_COST+' ✨','error');return;}
     state.stars-=CHEST_COST;
-    const pool=ALL_CARDS.filter(c=>c.rarity!=='emerald');
-    const gold=pool.filter(c=>c.rarity==='gold'),plain=pool.filter(c=>c.rarity!=='gold');
-    const card=(gold.length&&Math.random()<GOLD_CHANCE)?gold[Math.floor(Math.random()*gold.length)]:plain[Math.floor(Math.random()*plain.length)];
+    const gold=ALL_CARDS.filter(c=>c.rarity==='gold');
+    const card=gold[Math.floor(Math.random()*gold.length)];
     const isNew=!state.collectedCards.includes(card.id);
     let gain=0;
     if(isNew)state.collectedCards.push(card.id);
@@ -17047,6 +17073,49 @@ try{var _ri=document.getElementById('rubyIcon');if(_ri)_ri.innerHTML=window.ruby
     },5400);
   };
   build();
+})();
+</script>
+<div id="bpOverlay" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;padding:16px 14px 30px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s;font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 50% 20%,#4a1a08 0%,#220a04 70%,#120502 100%);">
+  <div style="width:100%;max-width:420px;">
+    <div style="display:flex;align-items:center;margin-bottom:12px;"><div style="font-size:20px;font-weight:900;color:#ffc58a;">🏷️ Акции</div><button onclick="closeBatPromos()" style="margin-left:auto;padding:7px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;">✕</button></div>
+    <div style="text-align:center;font-size:13px;font-weight:800;color:#ffe9d0;margin-bottom:12px;">Баланс: <b id="bpGems" style="color:#8fe3ff;"></b></div>
+    <div id="bpList"></div>
+  </div>
+</div>
+<script>
+/* ===== АКЦИИ: наборы батареек за 💎 ===== */
+(function(){
+  const PROMOS=[
+    {id:'p1',title:'Акция 1',price:2500,items:[['rusty',20],['lava',1]]},
+    {id:'p2',title:'Акция 2',price:4000,items:[['lava',8]]}
+  ];
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Math.floor(n||0).toLocaleString('ru-RU');
+  function render(){
+    $('bpGems').textContent=fmt(state.gems)+' 💎';
+    $('bpList').innerHTML=PROMOS.map(p=>{
+      const can=(state.gems||0)>=p.price;
+      const rows=p.items.map(([k,n])=>{const b=window.dqBatInfo(k);
+        return '<div style="display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:'+b.c+';">'+window.dqBatIcon(b.c,26,35)+'<span>×'+n+'</span><span style="font-size:12px;opacity:.85;">'+b.n.toUpperCase()+'</span></div>';}).join('');
+      return '<div style="border-radius:18px;border:1.5px solid rgba(255,138,26,.6);background:rgba(0,0,0,.35);padding:14px;margin-bottom:12px;box-shadow:0 0 18px rgba(255,100,20,.15);">'
+        +'<div style="font-size:13px;font-weight:900;color:#ffc58a;margin-bottom:8px;">'+p.title+'</div>'
+        +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">'+rows+'</div>'
+        +'<button onclick="buyBatPromo(\''+p.id+'\')" '+(can?'':'disabled ')+'style="width:100%;padding:12px;border:none;border-radius:14px;font-family:inherit;font-weight:900;font-size:15px;color:#fff;cursor:pointer;background:'+(can?'linear-gradient(160deg,#ff8a1a,#c42a00)':'linear-gradient(160deg,#6a5a7a,#3a2f4a)')+';box-shadow:0 4px 0 rgba(0,0,0,.45);">Купить за '+fmt(p.price)+' 💎</button></div>';
+    }).join('');
+  }
+  window.openBatPromos=function(){
+    document.querySelectorAll('.modal-overlay.active').forEach(m=>{if(typeof _animateClose==='function')_animateClose(m);});
+    render();const o=$('bpOverlay');o.style.opacity=1;o.style.pointerEvents='all';};
+  window.closeBatPromos=function(){const o=$('bpOverlay');o.style.opacity=0;o.style.pointerEvents='none';};
+  window.buyBatPromo=function(id){
+    const p=PROMOS.find(x=>x.id===id);if(!p)return;
+    if((state.gems||0)<p.price){toast('Нужно '+fmt(p.price)+' 💎','error');return;}
+    state.gems=parseFloat((state.gems-p.price).toFixed(4));
+    p.items.forEach(([k,n])=>dqBatAdd(k,n));
+    try{saveState();updateUI();}catch(e){}
+    try{dqRefresh();}catch(e){}
+    toast('Куплено: '+p.items.map(([k,n])=>n+' '+window.dqBatInfo(k).n).join(' + ')+' 🔋','success');
+    render();};
 })();
 </script>
 <script>
