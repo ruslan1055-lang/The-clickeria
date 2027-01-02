@@ -18,7 +18,7 @@
 
   function isLocked(){ return Date.now() < lockUntil; }
 
-  function isDiamond(el){ return !!(el.closest && el.closest('#diamondBtn')); }
+  function isDiamond(el){ return !!(el.closest && el.closest('#diamondBtn,#slotSpin,#slotMult')); }
 
   function isButtonLike(el){
     var n = el, i = 0;
@@ -3455,6 +3455,15 @@ body.winter-theme-10 ::-webkit-scrollbar-thumb { background:#55ff88; border-radi
 <div class="ui-back" id="uiBack" onclick="toggleBurger(false)"></div><div class="ui-left"><button id="uiBurger" aria-label="Меню" aria-expanded="false" onclick="toggleBurger()"><s></s><s></s><s></s></button><button class="side-btn"  onclick="openQuestModal()"><i>🗺️</i>Квесты</button><button class="side-btn"  onclick="openGamesSelector()"><i>🎮</i>Игры</button><button class="side-btn"  onclick="openMelonQuest()"><i>🪩</i>Disco</button><button class="side-btn"  onclick="openModal('autumn')"><i>❄️</i>Зима</button><button class="side-btn"  onclick="openModal('settings')"><i>⚙️</i>Настройки</button></div><div id="uiMenu"><button class="side-btn" id="accountNavBtn" style="--n:0" onclick="toggleBurger(false);openModal('account')"><i>👤</i>Аккаунт</button><button class="side-btn"  style="--n:1" onclick="toggleBurger(false);_bonusCurrentTab='promo';openModal('bonuses')"><i>🎟️</i>Промокоды</button><button class="side-btn"  style="--n:2" onclick="toggleBurger(false);openMail()"><i>✉️</i>Почта</button><button class="side-btn"  style="--n:3" onclick="toggleBurger(false);openModal('withdrawal')"><i>💸</i>Вывод</button><button class="side-btn" id="podgonyNavBtn" style="--n:4" onclick="toggleBurger(false);openModal('podgony')"><i>🎁</i>Подгоны<b class="dot" id="podgonyDot" style="display:none"></b></button><button class="side-btn"  style="--n:5" onclick="toggleBurger(false);openModal('transfer')"><i>📤</i>Отправить перевод</button></div><div class="ui-right"><button class="side-btn"  onclick="openModal('tasks')"><i>📋</i>Задания</button><button class="side-btn"  onclick="openCalendar()"><i>📅</i>Награды<b class="dot" id="dailyDot" style="display:none"></b></button></div>
 
   <div class="click-hint">Нажимай!</div>
+  <div id="slotBox">
+    <div id="slotMachine">
+      <div id="slotTitle">777</div>
+      <div id="slotReels" aria-hidden="true"><i>7️⃣</i><i>7️⃣</i><i>7️⃣</i></div>
+      <div id="slotWin" aria-live="polite">Собери три одинаковых</div>
+    </div>
+    <button id="slotSpin" type="button">Крутить</button>
+    <button id="slotMult" type="button" aria-label="Переключить множитель">Множитель ×1</button>
+  </div>
   <div class="diamond-wrap">
     <div class="diamond-ring"></div>
     <div class="diamond-glow"></div>
@@ -3523,7 +3532,7 @@ body.winter-theme-10 ::-webkit-scrollbar-thumb { background:#55ff88; border-radi
       </svg>
     </button>
   </div>
-  <div class="click-power">+<span id="clickPowerDisplay">1.00</span> 💎 за клик</div>
+  <div class="click-power">Усиление 💎 ×<span id="clickPowerDisplay">1.00</span></div>
   <div id="clickBonusDisplay" style="margin-top:6px;font-size:11px;font-weight:800;color:var(--text3);display:none;text-align:center;line-height:1.8;">
     <span style="color:var(--blue);">💎 <span id="clickBaseDisplay">1</span></span>
     <span style="color:var(--text3);"> база &nbsp;+&nbsp; </span>
@@ -5195,8 +5204,8 @@ function showEnergyDetail() {
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
         <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:12px;text-align:center;">
-          <div style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">1 тап = расход</div>
-          <div style="font-size:22px;font-weight:900;color:#ff4655;text-shadow:0 0 10px rgba(255,50,80,0.6);">-1 🔋</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Расход</div>
+          <div style="font-size:22px;font-weight:900;color:#ff4655;text-shadow:0 0 10px rgba(255,50,80,0.6);">1 спин = ×N 🔋</div>
         </div>
         <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:12px;text-align:center;">
           <div style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Пополнение</div>
@@ -6773,9 +6782,9 @@ function getDailyWithdrawUsed() {
 }
 
 // === Обмен 💎 на PRGRAM ===
-const PRGRAM_RATE_GEMS = 400;   // 💎
-const PRGRAM_RATE_OUT  = 10;    // PRGRAM
-const PRGRAM_MIN_GEMS  = 400;   // минимальная сумма обмена
+const PRGRAM_RATE_GEMS = 10;    // 💎
+const PRGRAM_RATE_OUT  = 20;    // PRGRAM
+const PRGRAM_MIN_GEMS  = 10;    // минимальная сумма обмена
 let wdActiveTab = 'withdraw';   // 'withdraw' | 'exchange' — какая вкладка открыта в окне «Вывод»
 
 const WD_MAINTENANCE = {
@@ -13347,6 +13356,56 @@ setTimeout(()=>{
         <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#e0b8ff;margin-bottom:3px;">Шахматы</div><div style="font-size:11px;color:rgba(224,184,255,0.75);font-weight:700;">Полные правила FIDE · против робота · 3 уровня</div></div>
         <div style="font-size:20px;color:rgba(224,184,255,0.5);">›</div>
       </button>
+
+      <!-- Crossy Road (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openCrossy')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#ffe56633,#ffb00033);border:1.5px solid #ffe56699;box-shadow:0 4px 0 #ffb00066;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ffe566,#ffb000);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🦆</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ffe566;margin-bottom:3px;">Crossy Road</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">Перейди дорогу</div></div>
+        <div style="font-size:20px;color:#ffe566;">›</div>
+      </button>
+
+      <!-- Mine-man (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openMineMan')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#9be15d33,#4b8f2e33);border:1.5px solid #9be15d99;box-shadow:0 4px 0 #4b8f2e66;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#9be15d,#4b8f2e);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">⛏️</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#9be15d;margin-bottom:3px;">Mine-man</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">3D-мир: копай и строй</div></div>
+        <div style="font-size:20px;color:#9be15d;">›</div>
+      </button>
+
+      <!-- Drive, drive faster (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openDrive')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#ff8a6b33,#7a1fa233);border:1.5px solid #ff8a6b99;box-shadow:0 4px 0 #7a1fa266;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ff8a6b,#7a1fa2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🏎️</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ff8a6b;margin-bottom:3px;">Drive, drive faster</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">3D-гонки</div></div>
+        <div style="font-size:20px;color:#ff8a6b;">›</div>
+      </button>
+
+      <!-- Зомби шутер (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openZombie')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#ff8a8a33,#6b1a1a33);border:1.5px solid #ff8a8a99;box-shadow:0 4px 0 #6b1a1a66;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ff8a8a,#6b1a1a);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🧟</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ff8a8a;margin-bottom:3px;">Зомби шутер</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">Только MAX 👑 или ULTRA 🏵️</div></div>
+        <div style="font-size:20px;color:#ff8a8a;">›</div>
+      </button>
+
+      <!-- Tappy Bird (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openTappy')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#8fdcff33,#0277bd33);border:1.5px solid #8fdcff99;box-shadow:0 4px 0 #0277bd66;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#8fdcff,#0277bd);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🐤</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#8fdcff;margin-bottom:3px;">Tappy Bird</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">Лети между трубами</div></div>
+        <div style="font-size:20px;color:#8fdcff;">›</div>
+      </button>
+
+      <!-- Tappy Dunk (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openDunk')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#ffb27a33,#d9480f33);border:1.5px solid #ffb27a99;box-shadow:0 4px 0 #d9480f66;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ffb27a,#d9480f);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🏀</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ffb27a;margin-bottom:3px;">Tappy Dunk</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">Забрасывай в кольца</div></div>
+        <div style="font-size:20px;color:#ffb27a;">›</div>
+      </button>
+
+      <!-- Ритм-битва (из Disco Quest) -->
+      <button onclick="gsPlayDisco('openRhythm')" style="width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#ff8ae833,#3a2bff33);border:1.5px solid #ff8ae899;box-shadow:0 4px 0 #3a2bff66;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:14px;text-align:left;position:relative;overflow:hidden;">
+        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#ff8ae8,#3a2bff);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🎹</div>
+        <div style="flex:1;"><div style="font-size:15px;font-weight:900;color:#ff8ae8;margin-bottom:3px;">Ритм-битва</div><div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:700;">Попадай в такт</div></div>
+        <div style="font-size:20px;color:#ff8ae8;">›</div>
+      </button>
+
     </div>
   </div>
 </div>
@@ -14124,6 +14183,11 @@ const AUTUMN_LEAF_COST = 1650;
 // ════════════════════════════════════════════════════════════
 function openGamesSelector() {
   document.getElementById('modal-games-selector').style.display = 'flex';
+}
+function gsPlayDisco(fn) {
+  closeGamesSelector();
+  try { window.hwSeasonReset(); } catch(e) {}
+  window[fn]();
 }
 function closeGamesSelector() {
   document.getElementById('modal-games-selector').style.display = 'none';
@@ -22777,6 +22841,81 @@ body[class*="theme"] #bg-anim,body.dyn-theme #bg-anim{background:radial-gradient
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
+</script>
+<style>
+.click-hint,.diamond-wrap{display:none!important}
+#slotBox{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(240px,calc(100vw - 140px));font-family:'Nunito',sans-serif}
+#slotMachine{width:100%;box-sizing:border-box;padding:8px 8px 6px;border-radius:22px;background:linear-gradient(180deg,#b3122f,#560818);border:3px solid #ffd23f;box-shadow:0 0 28px rgba(255,190,40,.4),0 8px 0 #2b040c;text-align:center}
+#slotTitle{font-family:'Russo One','Nunito',sans-serif;font-size:30px;line-height:1.1;letter-spacing:6px;color:#ffd23f;text-shadow:0 3px 0 #7a3a00}
+#slotReels{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+#slotReels i{font-style:normal;font-size:clamp(28px,10vw,42px);line-height:1;height:84px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(180deg,#b9bfd0,#fff 35%,#fff 65%,#b9bfd0);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+#slotReels i.roll{animation:slotRoll .09s linear infinite}
+@keyframes slotRoll{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){#slotReels i.roll{animation:none}}
+#slotWin{white-space:pre-line;min-height:48px;font-size:11px;font-weight:900;color:#ffe9b0;line-height:1.45;overflow-wrap:anywhere}
+#slotSpin,#slotMult{width:100%;border:0;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:900;color:#3a1c00;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#slotSpin{padding:14px;border-radius:18px;font-size:22px;background:linear-gradient(180deg,#ffe566,#ff9c00);box-shadow:0 6px 0 #9a5200}
+#slotSpin:active{transform:translateY(4px);box-shadow:0 2px 0 #9a5200}
+#slotSpin:disabled{filter:saturate(.4) brightness(.75)}
+#slotMult{width:70%;padding:8px;border-radius:14px;font-size:17px;color:#fff;background:#24345f;box-shadow:0 4px 0 #0b1230}
+#slotMult:disabled{opacity:.6}
+</style>
+<script>
+/* ===== 777: барабан вместо алмаза (рубины и ✨ не участвуют) ===== */
+(function(){
+  var MULTS=[1,2,3,5,10,20,30,50,100,150,250,500,750,1000];
+  var SYM=['💎','⚡','🍺','⛏️','⚔️','💐','🌹','🌼'];
+  var DQ={'⛏️':'lava','⚔️':'lantern','💐':'disc','🌹':'phones','🌼':'neon'};
+  var PAY={1:1,2:2,3:5};
+  var spin=document.getElementById('slotSpin'),mb=document.getElementById('slotMult'),
+      reels=document.querySelectorAll('#slotReels i'),win=document.getElementById('slotWin'),busy=false;
+  function mult(){return MULTS.indexOf(state.slotMult)>=0?state.slotMult:1;}
+  function show(){mb.textContent='Множитель ×'+mult().toLocaleString('ru-RU');}
+  function rnd(){return SYM[Math.floor(Math.random()*SYM.length)];}
+  function round(n){return parseFloat(n.toFixed(4));}
+  function give(s,n){
+    if(s==='💎'){n=round(n*getClickPower());state.gems=round(state.gems+n);state.totalGems=round(state.totalGems+n);incrementTaskProgress('gems',n);}
+    else if(s==='⚡'){n=round(n*getXpMultiplier());state.xp=round(state.xp+n);state.leagueScore=round((state.leagueScore||0)+n);}
+    else if(s==='🍺'){state.beer=(state.beer||0)+n;}
+    else{dqAdd(DQ[s],n);}
+    return n;
+  }
+  mb.addEventListener('click',function(){
+    if(busy)return;
+    state.slotMult=MULTS[(MULTS.indexOf(mult())+1)%MULTS.length];
+    show();saveState();
+  });
+  spin.addEventListener('click',function(){
+    if(busy)return;
+    var m=mult(),have=Math.floor(state.energy||0);
+    if(have<m){toast('🔋 Нужно '+m+' батареи, есть '+have+'. Уменьши множитель или подожди','error');return;}
+    busy=true;spin.disabled=mb.disabled=true;
+    state.energy-=m;updateEnergyBar();
+    var res=[rnd(),rnd(),rnd()],count={},got=[];
+    res.forEach(function(s){count[s]=(count[s]||0)+1;});
+    /* награда начисляется сразу, чтобы не пропасть, если закрыть игру во время вращения */
+    Object.keys(count).forEach(function(s){var n=give(s,PAY[count[s]]*m);var p=PAY[count[s]],f=function(v){return v.toLocaleString('ru-RU');};got.push((m>1&&n===p*m?p+' × '+f(m)+' = ':'')+'+'+f(n)+' '+s);});
+    state.totalClicks++;state.leagueClicks=(state.leagueClicks||0)+1;
+    incrementTaskProgress('clicks',1);saveState();
+    win.textContent='Крутим…';
+    reels.forEach(function(r,i){
+      r.classList.add('roll');
+      var t=setInterval(function(){r.textContent=rnd();},70);
+      setTimeout(function(){
+        clearInterval(t);r.classList.remove('roll');r.textContent=res[i];
+        if(i<2)return;
+        win.textContent=got.join('\n');
+        busy=false;spin.disabled=mb.disabled=false;
+        checkLevelUp();updateUI();updateLevelBar();
+        try{dqRefresh();}catch(e){}
+        saveState();
+      },450+i*250);
+    });
+  });
+  show();
+  /* множитель из сохранения/облака мог загрузиться позже */
+  setInterval(show,1000);
+})();
 </script>
 </body>
 </html>
